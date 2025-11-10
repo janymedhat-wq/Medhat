@@ -1,0 +1,39 @@
+// deskPlaceholder.js
+// This is a temporary replacement for deskScene.glb
+
+// Create a group to hold desk and screen
+let deskScene = new THREE.Group();
+
+// Desk box
+let deskGeometry = new THREE.BoxGeometry(2, 0.1, 1); // width, height, depth
+let deskMaterial = new THREE.MeshStandardMaterial({ color: 0x8B4513 });
+let deskMesh = new THREE.Mesh(deskGeometry, deskMaterial);
+deskScene.add(deskMesh);
+
+// Screen box
+let screenGeometry = new THREE.BoxGeometry(0.5, 0.3, 0.05);
+let screenMaterial = new THREE.MeshStandardMaterial({ color: 0x0000ff });
+let screenMesh = new THREE.Mesh(screenGeometry, screenMaterial);
+screenMesh.position.set(0, 0.2, 0); // position above desk
+deskScene.add(screenMesh);
+
+// Rotate a little like original
+deskScene.rotation.z = -Math.PI / 20;
+
+// Add to main scene
+eh.add(deskScene);
+
+// Optional: hover effect
+let Xh = Array.from(document.querySelectorAll(".singleline"));
+Xh.forEach((t) => {
+  t.addEventListener("mouseover", () => {
+    switch (t.getAttribute("id")) {
+      case "portfolio":
+        screenMesh.material.color.set(0xff0000); // red
+        break;
+      case "virtuals":
+        screenMesh.material.color.set(0x00ff00); // green
+        break;
+    }
+  });
+});
